@@ -1242,6 +1242,70 @@
         #lyricLines { padding: 10vh 0; }
         .lyric-line { font-size: 21px; }
       }
+      .chatbot-drag-grip,
+      .chatbot-resize-grip {
+        display: none;
+        position: fixed;
+        z-index: 2147483647;
+        width: 76px;
+        height: 24px;
+        padding: 0;
+        place-items: center;
+        border: 0;
+        border-radius: 999px;
+        background: color-mix(in srgb, var(--surface-container-high) 94%, transparent);
+        box-shadow: 0 2px 12px rgba(0, 0, 0, .24);
+        touch-action: none;
+        user-select: none;
+        -webkit-user-select: none;
+      }
+      .chatbot-drag-grip { cursor: move; }
+      .chatbot-resize-grip { width: 56px; cursor: ns-resize; }
+      .chatbot-drag-grip span,
+      .chatbot-resize-grip span {
+        width: 34px;
+        height: 4px;
+        border-radius: 999px;
+        background: var(--muted);
+      }
+      .chatbot-drag-grip:focus-visible,
+      .chatbot-resize-grip:focus-visible {
+        outline: 2px solid var(--primary);
+        outline-offset: 2px;
+      }
+      @media (max-width: 900px) {
+        .chatbot-drag-grip.is-visible,
+        .chatbot-resize-grip.is-visible { display: grid; }
+      }
+      /* ============ PLATFORM PAGES ============ */
+      .platform-pages { display:none; margin-left:var(--sidebar-width, 230px); padding:112px 42px 200px; min-height:100vh; }
+      .platform-page { display: none; animation: rise .45s both; }
+      .platform-page.active { display: block; }
+      .page-heading { display:flex; align-items:flex-end; justify-content:space-between; gap:18px; margin-bottom:24px; }
+      .page-heading h1 { margin:4px 0 6px; font-size:clamp(32px,5vw,54px); }
+      .page-heading p { margin:0; color:var(--muted); }
+      .feature-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+      .feature-card, .weather-card, .profile-card, .settings-card, .short-card, .short-player {
+        border:1px solid var(--border); background:var(--surface); border-radius:20px; box-shadow:var(--shadow);
+      }
+      .feature-card { padding:20px; min-height:150px; cursor:pointer; transition:.22s; }
+      .feature-card:hover { transform:translateY(-3px); border-color:var(--border-strong); }
+      .feature-card .feature-icon { width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--gradient-mood);color:white;margin-bottom:22px;font-weight:700; }
+      .feature-card h3 { margin:0 0 6px;font-size:17px; }.feature-card p{margin:0;color:var(--muted);font-size:13px;line-height:1.55}
+      .short-grid { display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px; }
+      .short-card { overflow:hidden; padding:0; cursor:pointer; }
+      .short-card img { width:100%;aspect-ratio:9/14;object-fit:cover;display:block;background:var(--surface-2); }
+      .short-card .meta { padding:14px; }.short-card .meta strong{display:block;font-size:14px}.short-card .meta span{color:var(--muted);font-size:12px}
+      .short-player { position:fixed;inset:0;z-index:80;background:rgba(3,3,8,.92);display:none;place-items:center;padding:24px; }
+      .short-player.open { display:grid; }.short-player iframe{width:min(390px,92vw);height:min(720px,86vh);border:0;border-radius:18px;background:#000}.short-player .close-short{position:absolute;top:18px;right:18px}
+      .weather-layout { display:grid;grid-template-columns:1.4fr 1fr;gap:16px }.weather-card{padding:22px}.current-weather{display:flex;align-items:center;justify-content:space-between;gap:20px}.weather-temp{font-size:72px;line-height:1;font-weight:700}.weather-meta{color:var(--muted)}
+      .hourly { display:grid;grid-template-columns:repeat(6,minmax(78px,1fr));gap:8px;overflow-x:auto }.hour{padding:12px 8px;text-align:center;border:1px solid var(--border);border-radius:14px}.hour strong{display:block}.hour span{display:block;color:var(--muted);font-size:12px;margin-top:5px}
+      .profile-layout,.settings-layout{display:grid;grid-template-columns:320px 1fr;gap:16px}.profile-card,.settings-card{padding:22px}.profile-card{text-align:center}.profile-card .large-avatar{width:84px;height:84px;border-radius:50%;margin:0 auto 14px;display:grid;place-items:center;font-size:28px;font-weight:700;background:var(--gradient-mood);color:white}.profile-card h2{margin:8px 0 4px}.profile-card p{color:var(--muted)}
+      .settings-row{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:16px 0;border-bottom:1px solid var(--border)}.settings-row:last-child{border:0}.settings-row span{color:var(--muted);font-size:13px}.accent-options{display:flex;gap:8px}.accent-dot{width:28px;height:28px;border-radius:50%;border:2px solid transparent;cursor:pointer}.accent-dot.selected{border-color:var(--fg)}
+      .mobile-nav { display:none }
+      @media(max-width:1100px){.feature-grid{grid-template-columns:repeat(2,minmax(0,1fr));}.short-grid{grid-template-columns:repeat(3,minmax(0,1fr));}.weather-layout,.profile-layout,.settings-layout{grid-template-columns:1fr}.hourly{grid-template-columns:repeat(8,78px)}}
+      @media(max-width:900px){.sidebar{display:none}.platform-pages{margin-left:0;padding:104px 16px 220px}.mobile-nav{display:flex;position:fixed;left:12px;right:12px;bottom:12px;height:64px;z-index:60;border:1px solid var(--border);border-radius:18px;background:var(--glass-bg);backdrop-filter:blur(20px);align-items:center;justify-content:space-around;padding:6px}.mobile-nav button{border:0;background:none;color:var(--muted);display:grid;place-items:center;gap:2px;font-size:9px}.mobile-nav button.active{color:var(--primary)}.mobile-nav svg{width:20px;height:20px}header{left:12px!important;right:12px!important}.feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.short-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+      @media(max-width:620px){main{padding:104px 16px 220px!important}.feature-grid{grid-template-columns:1fr}.page-heading{align-items:flex-start}.weather-temp{font-size:56px}.hourly{grid-template-columns:repeat(8,72px)}.short-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.profile-layout,.settings-layout{grid-template-columns:1fr}}
       @media (prefers-reduced-motion: reduce) {
         *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
       }
@@ -1252,14 +1316,25 @@
 
     <aside class="sidebar glass" aria-label="Main navigation">
       <div class="side-brand"><span class="badge">♫</span><span>SoundScape</span></div>
-      <div class="side-label">Discover</div>
+      <div class="side-label">Main</div>
       <nav class="side-nav" id="sideNav">
-        <button class="active" data-view="home" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></button>
-        <button data-view="discover" aria-label="Discover" title="Discover"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3M11 8v6m-3-3h6"/></svg><span>Discover</span></button>
-        <button data-view="library" aria-label="Your library" title="Your library"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v16M9 8v12m5-15 4 15m3-17v17"/></svg><span>Your library</span></button>
-        <button data-view="recent" aria-label="Recently played" title="Recently played"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Recently played</span></button>
-        <button data-view="favorites" aria-label="Liked songs" title="Liked songs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg><span>Liked songs</span></button>
-        <button data-view="playlists" aria-label="Playlists" title="Playlists"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg><span>Playlists</span></button>
+        <button class="active" data-view="home" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></button>
+        <button data-view="discover" aria-label="Discover" title="Discover"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="m16 8-2 6-6 2 2-6z"/></svg><span>Discover</span></button>
+        <button data-view="music" aria-label="Music" title="Music"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><span>Music</span></button>
+        <button data-view="shorts" aria-label="Shorts" title="Shorts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="4"/><path d="m10 9 5 3-5 3z"/></svg><span>Shorts</span></button>
+        <button data-view="weather" aria-label="Weather" title="Weather"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17.5 19H9a7 7 0 1 1 6.7-9A5 5 0 0 1 17.5 19Z"/><path d="M8 19v2m4-2v2m4-2v2"/></svg><span>Weather</span></button>
+      </nav>
+      <div class="side-label">Personal</div>
+      <nav class="side-nav personal-nav">
+        <button data-view="library" aria-label="Your library" title="Your library"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4v16M9 8v12m5-15 4 15m3-17v17"/></svg><span>Your Library</span></button>
+        <button data-view="favorites" aria-label="Liked songs" title="Liked songs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg><span>Favorites</span></button>
+        <button data-view="playlists" aria-label="Playlists" title="Playlists"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg><span>Playlists</span></button>
+        <button data-view="recent" aria-label="Recently played" title="Recently played"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Recently Played</span></button>
+      </nav>
+      <div class="side-label">Account</div>
+      <nav class="side-nav account-nav">
+        <button data-view="profile" aria-label="Profile" title="Profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Profile</span></button>
+        <button data-view="settings" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.8 1.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6v.2h-2.6V20a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1L7.6 17l.1-.1a1.7 1.7 0 0 0 .3-1.9A1.7 1.7 0 0 0 6.4 14H6v-2.6h.4A1.7 1.7 0 0 0 8 10.4a1.7 1.7 0 0 0-.3-1.9L7.6 8l1.8-1.8.1.1A1.7 1.7 0 0 0 11.4 6a1.7 1.7 0 0 0 1-1.6V4h2.6v.4A1.7 1.7 0 0 0 16 6a1.7 1.7 0 0 0 1.9-.3l.1-.1L19.8 8l-.1.1a1.7 1.7 0 0 0-.3 1.9A1.7 1.7 0 0 0 21 11h.2v2.6H21a1.7 1.7 0 0 0-1.6 1.4Z"/></svg><span>Settings</span></button>
       </nav>
       <div class="side-bottom">SoundScape<br><span>Music for your mood</span></div>
     </aside>
@@ -1435,6 +1510,48 @@
         <div id="results" class="grid"></div>
       </section>
     </main>
+
+    <section class="platform-pages">
+      <div class="platform-page" id="page-music">
+        <div class="page-heading"><div><span class="eyebrow"><span class="dot"></span> Your soundtrack</span><h1>Music</h1><p>Search, preview, and build queues across every mood.</p></div></div>
+        <div class="feature-grid"><article class="feature-card" data-platform-action="trending"><div class="feature-icon">↗</div><h3>Trending now</h3><p>Popular music previews from the current catalog.</p></article><article class="feature-card" data-platform-action="chill"><div class="feature-icon">≈</div><h3>Chill session</h3><p>Soft beats and ambient tracks for unwinding.</p></article><article class="feature-card" data-platform-action="focus"><div class="feature-icon">◎</div><h3>Deep focus</h3><p>Minimize distractions with a steady listening flow.</p></article></div>
+      </div>
+
+      <div class="platform-page" id="page-discover">
+        <div class="page-heading"><div><span class="eyebrow"><span class="dot"></span> Fresh finds</span><h1>Discover</h1><p>Explore a new direction in music and short-form video.</p></div></div>
+        <div class="feature-grid"><article class="feature-card" data-platform-action="new"><div class="feature-icon">✦</div><h3>New releases</h3><p>Start with a broad search and follow what catches you.</p></article><article class="feature-card" data-platform-action="hype"><div class="feature-icon">⚡</div><h3>Energy boost</h3><p>High-tem tempo mixes for a quick lift.</p></article><article class="feature-card" data-platform-action="shorts"><div class="feature-icon">▶</div><h3>Watch Shorts</h3><p>Browse immersive short-form picks.</p></article></div>
+      </div>
+
+      <div class="platform-page" id="page-shorts">
+        <div class="page-heading"><div><span class="eyebrow"><span class="dot"></span> Short form</span><h1>Shorts</h1><p>A curated, immersive collection for quick discovery.</p></div></div>
+        <div class="short-grid" id="shortGrid"></div>
+      </div>
+
+      <div class="platform-page" id="page-weather">
+        <div class="page-heading"><div><span class="eyebrow"><span class="dot"></span> Around you</span><h1>Weather</h1><p id="weatherLocation">Locating your area…</p></div><button class="pill" id="locateWeatherBtn">Use my location</button></div>
+        <div class="weather-layout"><article class="weather-card"><div class="current-weather"><div><div class="weather-temp" id="weatherTemp">—°</div><div class="weather-meta" id="weatherCondition">Loading weather</div></div><div id="weatherIcon" style="font-size:54px">○</div></div><div class="settings-row"><strong>Feels like</strong><span id="feelsLike">—°</span></div><div class="settings-row"><strong>Today</strong><span id="highLow">—° / —°</span></div></article><article class="weather-card"><h3>Next hours</h3><div class="hourly" id="hourlyWeather"></div></article></div>
+      </div>
+
+      <div class="platform-page" id="page-profile">
+        <div class="page-heading"><div><span class="eyebrow"><span class="dot"></span> Account</span><h1>Profile</h1><p>Your listening identity and saved activity.</p></div></div>
+        <div class="profile-layout"><article class="profile-card"><div class="large-avatar" id="profileAvatar">U</div><h2 id="profileName">Guest listener</h2><p id="profileEmail">Sign in to sync favorites and activity</p><button class="btn-primary" id="profileAuthBtn">Sign in</button></article><article class="settings-card"><h3>Listening snapshot</h3><div class="settings-row"><strong>Liked tracks</strong><span id="profileFavCount">0</span></div><div class="settings-row"><strong>Recently played</strong><span id="profileRecentCount">0</span></div><div class="settings-row"><strong>Playlists</strong><span id="profilePlaylistCount">0</span></div></article></div>
+      </div>
+
+      <div class="platform-page" id="page-settings">
+        <div class="page-heading"><div><span class="eyebrow"><span class="dot"></span> Preferences</span><h1>Settings</h1><p>Make SoundScape feel like yours.</p></div></div>
+        <div class="settings-layout"><article class="settings-card"><h3>Appearance</h3><div class="settings-row"><div><strong>Theme</strong><br><span>Switch between light and dark</span></div><button class="pill" id="settingsThemeBtn">Toggle theme</button></div><div class="settings-row"><div><strong>Accent</strong><br><span>Choose the platform highlight color</span></div><div class="accent-options"><button class="accent-dot" data-accent="#a78bfa" style="background:#a78bfa" aria-label="Violet"></button><button class="accent-dot" data-accent="#60a5fa" style="background:#60a5fa" aria-label="Blue"></button><button class="accent-dot" data-accent="#34d399" style="background:#34d399" aria-label="Green"></button><button class="accent-dot" data-accent="#fb7185" style="background:#fb7185" aria-label="Rose"></button></div></div></article><article class="settings-card"><h3>Privacy & playback</h3><div class="settings-row"><div><strong>Listening history</strong><br><span>Stored locally for recommendations</span></div><button class="pill" id="clearHistoryBtn">Clear</button></div><div class="settings-row"><div><strong>Favorites</strong><br><span>Stored on this device and synced when signed in</span></div><button class="pill" id="settingsFavBtn">View</button></div></article></div>
+      </div>
+    </section>
+
+    <nav class="mobile-nav" aria-label="Mobile navigation">
+      <button class="active" data-view="home" aria-label="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 10 9-7 9 7v10H3z"/></svg><span>Home</span></button>
+      <button data-view="discover" aria-label="Discover"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="m16 8-2 6-6 2 2-6z"/></svg><span>Discover</span></button>
+      <button data-view="shorts" aria-label="Shorts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="4"/><path d="m10 9 5 3-5 3z"/></svg><span>Shorts</span></button>
+      <button data-view="library" aria-label="Library"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4v16M9 8v12m5-15 4 15m3-17v17"/></svg><span>Library</span></button>
+      <button data-view="profile" aria-label="Profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Profile</span></button>
+    </nav>
+
+    <div class="short-player" id="shortPlayer" role="dialog" aria-modal="true" aria-label="Short video player"><button class="icon-btn close-short" id="closeShortBtn" aria-label="Close">×</button><iframe id="shortFrame" title="Short video" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
 
     <div class="player glass" id="player" aria-label="Music player">
       <div class="player-left">
@@ -1635,7 +1752,132 @@
         ),
       );
 
-      /* ── FAVORITES (local) ── */
+      /* ── ALL-IN-ONE PLATFORM NAVIGATION ── */
+      const platformViews = new Set(["music", "discover", "shorts", "weather", "profile", "settings"]);
+      const mainElements = () => document.querySelector("main");
+
+      function syncProfile() {
+        const name = state.user?.user_metadata?.name || state.user?.email?.split("@")[0] || "Guest listener";
+        const initial = name.trim().charAt(0).toUpperCase() || "U";
+        const profileName = $("#profileName");
+        if (profileName) profileName.textContent = name;
+        if ($("#profileEmail")) $("#profileEmail").textContent = state.user?.email || "Sign in to sync favorites and activity";
+        if ($("#profileAvatar")) $("#profileAvatar").textContent = initial;
+        if ($("#avatarInit")) $("#avatarInit").textContent = initial;
+        if ($("#profileFavCount")) $("#profileFavCount").textContent = String(favs.length);
+        if ($("#profileRecentCount")) $("#profileRecentCount").textContent = String(state.recent.length);
+        if ($("#profilePlaylistCount")) $("#profilePlaylistCount").textContent = String(state.playlists.length);
+        if ($("#profileAuthBtn")) $("#profileAuthBtn").textContent = state.user ? "Account connected" : "Sign in";
+      }
+
+      const shortItems = [
+        { id: "VYOjWnS4cMY", title: "Golden hour energy", creator: "Daily Discover", duration: "0:36" },
+        { id: "dQw4w9WgXcQ", title: "A timeless hook", creator: "Music Archive", duration: "0:42" },
+        { id: "2Vv-BfVoq4g", title: "Perfect for a quiet drive", creator: "Acoustic Picks", duration: "0:30" },
+        { id: "JGwWNGJdvx8", title: "Sing-along moment", creator: "Pop Sessions", duration: "0:38" },
+        { id: "kJQP7kiw5Fk", title: "Summer in one clip", creator: "World Sounds", duration: "0:34" },
+        { id: "RgKAFK5djSk", title: "A cinematic escape", creator: "Visual Radio", duration: "0:44" },
+        { id: "CevxZvSJLk8", title: "Dance break", creator: "Move Radio", duration: "0:29" },
+        { id: "L_jWHffIx5E", title: "Nostalgic favorite", creator: "Throwback Club", duration: "0:40" }
+      ];
+
+      function renderShorts() {
+        const grid = $("#shortGrid");
+        if (!grid) return;
+        grid.innerHTML = shortItems.map((item, index) => `
+          <article class="short-card" data-short-index="${index}" tabindex="0" role="button" aria-label="Play ${escapeHTML(item.title)}">
+            <img src="https://i.ytimg.com/vi/${item.id}/hqdefault.jpg" alt="" loading="lazy">
+            <div class="meta"><strong>${escapeHTML(item.title)}</strong><span>${escapeHTML(item.creator)} · ${item.duration}</span></div>
+          </article>`).join("");
+      }
+
+      function openShort(index) {
+        const item = shortItems[Number(index)];
+        if (!item) return;
+        $("#shortFrame").src = `https://www.youtube-nocookie.com/embed/${item.id}?autoplay=1&playsinline=1&rel=0`;
+        $("#shortPlayer").classList.add("open");
+      }
+
+      function closeShort() {
+        $("#shortPlayer").classList.remove("open");
+        $("#shortFrame").src = "";
+      }
+
+      const weatherCodeDescriptions = {0:"Clear sky",1:"Mainly clear",2:"Partly cloudy",3:"Overcast",45:"Fog",48:"Rime fog",51:"Light drizzle",61:"Light rain",71:"Light snow",80:"Rain showers",95:"Thunderstorm"};
+      async function loadWeather(lat = 10.8231, lon = 106.6297, label = "Ho Chi Minh City") {
+        $("#weatherLocation").textContent = label;
+        $("#weatherTemp").textContent = "—°";
+        $("#weatherCondition").textContent = "Loading weather";
+        try {
+          const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,apparent_temperature,weather_code&hourly=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=2`;
+          const response = await fetch(url);
+          if (!response.ok) throw new Error("Weather unavailable");
+          const data = await response.json();
+          const current = data.current;
+          $("#weatherTemp").textContent = `${Math.round(current.temperature_2m)}°`;
+          $("#feelsLike").textContent = `${Math.round(current.apparent_temperature)}°`;
+          $("#weatherCondition").textContent = weatherCodeDescriptions[current.weather_code] || "Current conditions";
+          $("#highLow").textContent = `${Math.round(data.daily.temperature_2m_max[0])}° / ${Math.round(data.daily.temperature_2m_min[0])}°`;
+          $("#weatherIcon").textContent = current.weather_code >= 95 ? "ϟ" : current.weather_code >= 51 ? "☂" : current.weather_code >= 1 ? "☁" : "☀";
+          const now = new Date();
+          const start = Math.max(0, data.hourly.time.findIndex((time) => new Date(time) >= now));
+          $("#hourlyWeather").innerHTML = data.hourly.time.slice(start, start + 8).map((time, i) => {
+            const index = start + i;
+            const hour = new Date(time).toLocaleTimeString([], {hour:"numeric"});
+            return `<div class="hour"><strong>${Math.round(data.hourly.temperature_2m[index])}°</strong><span>${hour}</span></div>`;
+          }).join("");
+        } catch (error) {
+          $("#weatherCondition").textContent = "Weather data unavailable";
+          $("#hourlyWeather").innerHTML = '<div class="empty">Try again or allow location access.</div>';
+        }
+      }
+
+      function locateWeather() {
+        if (!navigator.geolocation) { loadWeather(); return; }
+        $("#weatherLocation").textContent = "Locating your area…";
+        navigator.geolocation.getCurrentPosition(
+          (position) => loadWeather(position.coords.latitude, position.coords.longitude, "Current location"),
+          () => loadWeather(),
+          { timeout: 8000 }
+        );
+      }
+
+      function applyAccent(color) {
+        if (!color) return;
+        document.documentElement.style.setProperty("--primary", color);
+        document.documentElement.style.setProperty("--accent", color);
+        document.documentElement.style.setProperty("--gradient-mood", `linear-gradient(135deg, ${color}, var(--accent))`);
+        localStorage.setItem("soundscape.accent", color);
+        document.querySelectorAll(".accent-dot").forEach((dot) => dot.classList.toggle("selected", dot.dataset.accent === color));
+      }
+
+      function switchView(view) {
+        state.view = view;
+        document.querySelectorAll("[data-view]").forEach((item) => item.classList.toggle("active", item.dataset.view === view));
+        document.querySelectorAll(".platform-page").forEach((page) => page.classList.toggle("active", page.id === `page-${view}`));
+        const usingPlatformPage = platformViews.has(view);
+        if (mainElements()) mainElements().style.display = usingPlatformPage ? "none" : "block";
+        $(".platform-pages").style.display = usingPlatformPage ? "block" : "none";
+        if (usingPlatformPage) window.scrollTo({ top: 0, behavior: "smooth" });
+        if (view === "shorts") renderShorts();
+        if (view === "weather") locateWeather();
+        if (view === "profile") syncProfile();
+        if (view === "music") {
+          state.query = "";
+          state.showFavs = false;
+          state.view = "discover";
+          mainElements().style.display = "block";
+          $(".platform-pages").style.display = "block";
+          $("#page-music").classList.add("active");
+          $("#sectionTitle").textContent = "Music";
+          load();
+        }
+      }
+
+      renderShorts();
+      applyAccent(localStorage.getItem("soundscape.accent") || "#a78bfa");
+
+      /* ── FAVORITES (local) */
       const loadFavsLocal = () => {
         try {
           return JSON.parse(localStorage.getItem(FAV_KEY) || "[]");
@@ -2360,28 +2602,33 @@ function playTrack(t) {
         state.query = $("#searchInput").value.trim();
         state.showFavs = false;
         state.view = "discover";
-        document.querySelectorAll("#sideNav button").forEach((button) => button.classList.toggle("active", button.dataset.view === "discover"));
+        document.querySelectorAll("[data-view]").forEach((button) => button.classList.toggle("active", button.dataset.view === "discover"));
+        if (mainElements()) mainElements().style.display = "block";
+        $(".platform-pages").style.display = "none";
         load();
       });
       $("#playBtn").addEventListener("click", () => {
         if (!state.current) return;
         state.playing ? audio.pause() : audio.play();
       });
-      $("#sideNav").addEventListener("click", (event) => {
+      document.addEventListener("click", (event) => {
         const button = event.target.closest("[data-view]");
         if (!button) return;
-        document.querySelectorAll("#sideNav button").forEach((item) => item.classList.toggle("active", item === button));
-        state.view = button.dataset.view;
-        state.showFavs = state.view === "favorites" || state.view === "library";
-        state.activePlaylistId = null;
-        if (state.view === "home") {
-          state.query = "";
-          $("#searchInput").value = "";
-          load();
-        } else if (state.view === "discover") {
-          $("#searchInput").focus();
+        const view = button.dataset.view;
+        if (!view) return;
+        if (["home", "library", "recent", "favorites", "playlists"].includes(view)) {
+          state.showFavs = view === "favorites" || view === "library";
+          state.activePlaylistId = null;
+          switchView(view);
+          if (view === "home") {
+            state.query = "";
+            $("#searchInput").value = "";
+            load();
+          } else {
+            render();
+          }
         } else {
-          render();
+          switchView(view);
         }
       });
       $("#aiBtn").addEventListener("click", () => {
@@ -2545,8 +2792,47 @@ function playTrack(t) {
         
       });
 
+      document.querySelectorAll(".feature-card").forEach((card) => card.addEventListener("click", () => {
+        const action = card.dataset.platformAction;
+        if (action === "shorts") { switchView("shorts"); return; }
+        if (mainElements()) mainElements().style.display = "block";
+        $(".platform-pages").style.display = "none";
+        document.querySelectorAll("[data-view]").forEach((item) => item.classList.toggle("active", item.dataset.view === "music" || item.dataset.view === "discover"));
+        state.query = action === "trending" || action === "new" ? "top hits" : action === "chill" ? "lofi chill" : action === "focus" ? "ambient focus" : "dance hits";
+        $("#searchInput").value = state.query;
+        state.showFavs = false;
+        state.view = "discover";
+        load();
+      }));
+
+      $("#shortGrid")?.addEventListener("click", (event) => {
+        const card = event.target.closest("[data-short-index]");
+        if (card) openShort(card.dataset.shortIndex);
+      });
+      $("#shortGrid")?.addEventListener("keydown", (event) => {
+        if (event.key !== "Enter" && event.key !== " ") return;
+        const card = event.target.closest("[data-short-index]");
+        if (card) openShort(card.dataset.shortIndex);
+      });
+      $("#closeShortBtn")?.addEventListener("click", closeShort);
+      $("#locateWeatherBtn")?.addEventListener("click", locateWeather);
+      $("#settingsThemeBtn")?.addEventListener("click", () => $("#themeBtn").click());
+      $("#settingsFavBtn")?.addEventListener("click", () => {
+        state.view = "favorites"; state.showFavs = true;
+        switchView("favorites"); render();
+      });
+      $("#clearHistoryBtn")?.addEventListener("click", () => {
+        state.recent = [];
+        localStorage.removeItem("soundscape.recent");
+        syncProfile();
+        renderRecent();
+      });
+      $("#profileAuthBtn")?.addEventListener("click", () => { if (!state.user) openModal("signin"); });
+      document.querySelectorAll(".accent-dot").forEach((dot) => dot.addEventListener("click", () => applyAccent(dot.dataset.accent)));
+
       syncPlayIcon();
       syncFavBtn();
+      syncProfile();
       load();
     </script>
     <script>
@@ -2569,6 +2855,199 @@ function playTrack(t) {
         } catch (e) {
           console.warn('Chatbase token fetch failed', e);
         }
+      })();
+    </script>
+    <script>
+      (() => {
+        const responsive = window.matchMedia("(max-width: 900px)");
+        const createHandle = (className, label, title) => {
+          const handle = document.createElement("button");
+          handle.type = "button";
+          handle.className = className;
+          handle.setAttribute("aria-label", label);
+          handle.title = title;
+          handle.innerHTML = "<span aria-hidden=\"true\"></span>";
+          document.body.appendChild(handle);
+          return handle;
+        };
+        const dragGrip = createHandle("chatbot-drag-grip", "Move chat window", "Drag to move chat");
+        const resizeGrip = createHandle("chatbot-resize-grip", "Resize chat window", "Drag to resize chat");
+
+        let frame = null;
+        let frameObserver = null;
+        let originalStyles = null;
+        let moveStart = null;
+        let resizeStart = null;
+
+        const isChatFrame = (candidate) => {
+          const identity = `${candidate.id} ${candidate.title} ${candidate.src}`.toLowerCase();
+          return identity.includes("chatbase");
+        };
+
+        const rememberFrameStyles = (chatFrame) => Object.fromEntries(
+          ["position", "left", "right", "top", "bottom", "height", "max-height", "max-width"]
+            .map((property) => [property, {
+              value: chatFrame.style.getPropertyValue(property),
+              priority: chatFrame.style.getPropertyPriority(property),
+            }]),
+        );
+
+        const restoreFrameStyles = () => {
+          if (!frame || !originalStyles) return;
+          for (const [property, saved] of Object.entries(originalStyles)) {
+            if (saved.value) frame.style.setProperty(property, saved.value, saved.priority);
+            else frame.style.removeProperty(property);
+          }
+          originalStyles = null;
+        };
+
+        const positionHandles = () => {
+          if (!frame || !responsive.matches) return;
+          const rect = frame.getBoundingClientRect();
+          const visible = rect.width > 120 && rect.height > 120;
+          dragGrip.style.left = `${rect.left + rect.width / 2}px`;
+          dragGrip.style.top = `${rect.top + 6}px`;
+          dragGrip.style.transform = "translateX(-50%)";
+          dragGrip.classList.toggle("is-visible", visible);
+          resizeGrip.style.left = `${rect.left + rect.width / 2}px`;
+          resizeGrip.style.top = `${rect.bottom - 18}px`;
+          resizeGrip.style.transform = "translateX(-50%)";
+          resizeGrip.classList.toggle("is-visible", visible);
+        };
+
+        const syncGrip = () => {
+          if (!responsive.matches) {
+            dragGrip.classList.remove("is-visible");
+            resizeGrip.classList.remove("is-visible");
+            frameObserver?.disconnect();
+            restoreFrameStyles();
+            frame = null;
+            return;
+          }
+
+          const candidates = [...document.querySelectorAll("iframe")]
+            .filter(isChatFrame)
+            .filter((candidate) => {
+              const rect = candidate.getBoundingClientRect();
+              return rect.width > 120 && rect.height > 120;
+            })
+            .sort((a, b) => {
+              const first = a.getBoundingClientRect();
+              const second = b.getBoundingClientRect();
+              return second.width * second.height - first.width * first.height;
+            });
+          const nextFrame = candidates[0] || null;
+
+          if (nextFrame !== frame) {
+            frameObserver?.disconnect();
+            restoreFrameStyles();
+            frame = nextFrame;
+            originalStyles = frame ? rememberFrameStyles(frame) : null;
+            if (frame && "ResizeObserver" in window) {
+              frameObserver = new ResizeObserver(positionHandles);
+              frameObserver.observe(frame);
+            }
+          }
+
+          if (frame) positionHandles();
+          else {
+            dragGrip.classList.remove("is-visible");
+            resizeGrip.classList.remove("is-visible");
+          }
+        };
+
+        const resizeFrame = (height) => {
+          if (!frame) return;
+          const maxHeight = Math.max(180, window.innerHeight - 24);
+          const minHeight = Math.min(260, maxHeight);
+          const nextHeight = Math.round(Math.max(minHeight, Math.min(maxHeight, height)));
+          frame.style.setProperty("height", `${nextHeight}px`, "important");
+          frame.style.setProperty("max-height", `${maxHeight}px`, "important");
+          frame.style.setProperty("max-width", `${Math.max(180, window.innerWidth - 24)}px`, "important");
+          positionHandles();
+        };
+
+        const moveFrame = (left, top) => {
+          if (!frame) return;
+          const rect = frame.getBoundingClientRect();
+          const maxLeft = Math.max(8, window.innerWidth - rect.width - 8);
+          const maxTop = Math.max(8, window.innerHeight - rect.height - 8);
+          frame.style.setProperty("position", "fixed", "important");
+          frame.style.setProperty("left", `${Math.round(Math.max(8, Math.min(maxLeft, left)))}px`, "important");
+          frame.style.setProperty("right", "auto", "important");
+          frame.style.setProperty("top", `${Math.round(Math.max(8, Math.min(maxTop, top)))}px`, "important");
+          frame.style.setProperty("bottom", "auto", "important");
+          positionHandles();
+        };
+
+        dragGrip.addEventListener("pointerdown", (event) => {
+          if (!frame) return;
+          event.preventDefault();
+          const rect = frame.getBoundingClientRect();
+          moveStart = {
+            x: event.clientX,
+            y: event.clientY,
+            left: rect.left,
+            top: rect.top,
+          };
+          dragGrip.setPointerCapture(event.pointerId);
+        });
+        dragGrip.addEventListener("pointermove", (event) => {
+          if (!moveStart) return;
+          moveFrame(moveStart.left + event.clientX - moveStart.x, moveStart.top + event.clientY - moveStart.y);
+        });
+        const endMove = () => { moveStart = null; };
+        dragGrip.addEventListener("pointerup", endMove);
+        dragGrip.addEventListener("pointercancel", endMove);
+        dragGrip.addEventListener("keydown", (event) => {
+          if (!frame || !["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(event.key)) return;
+          event.preventDefault();
+          const rect = frame.getBoundingClientRect();
+          const offset = 24;
+          moveFrame(
+            rect.left + (event.key === "ArrowLeft" ? -offset : event.key === "ArrowRight" ? offset : 0),
+            rect.top + (event.key === "ArrowUp" ? -offset : event.key === "ArrowDown" ? offset : 0),
+          );
+        });
+
+        resizeGrip.addEventListener("pointerdown", (event) => {
+          if (!frame) return;
+          event.preventDefault();
+          resizeStart = {
+            y: event.clientY,
+            height: frame.getBoundingClientRect().height,
+          };
+          resizeGrip.setPointerCapture(event.pointerId);
+        });
+        resizeGrip.addEventListener("pointermove", (event) => {
+          if (!resizeStart) return;
+          resizeFrame(resizeStart.height + resizeStart.y - event.clientY);
+        });
+        const endResize = () => { resizeStart = null; };
+        resizeGrip.addEventListener("pointerup", endResize);
+        resizeGrip.addEventListener("pointercancel", endResize);
+        resizeGrip.addEventListener("keydown", (event) => {
+          if (!frame || !["ArrowUp", "ArrowDown"].includes(event.key)) return;
+          event.preventDefault();
+          const direction = event.key === "ArrowUp" ? 1 : -1;
+          resizeFrame(frame.getBoundingClientRect().height + direction * 24);
+        });
+
+        window.addEventListener("resize", syncGrip);
+        window.visualViewport?.addEventListener("resize", syncGrip);
+        responsive.addEventListener("change", syncGrip);
+        new MutationObserver((mutations) => {
+          if (mutations.some((mutation) => mutation.type === "childList"
+            || (mutation.target instanceof HTMLIFrameElement && isChatFrame(mutation.target)))) {
+            syncGrip();
+          }
+        }).observe(document.body, {
+          childList: true,
+          subtree: true,
+          attributes: true,
+          attributeFilter: ["style"],
+        });
+        syncGrip();
       })();
     </script>
   </body>
