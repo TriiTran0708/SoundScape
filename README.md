@@ -4,12 +4,12 @@ SoundScape is a browser-based music discovery and preview app built with HTML, C
 
 ## Run locally
 
-Install the existing npm dependencies, then run `npm run dev`. Configure the following values in a local `.env` file to enable Supabase features:
+Install the existing npm dependencies, then run `npm run dev`. The app uses its configured Supabase project by default. To override it, set these values in a local `.env` file:
 
 - `VITE_SUPABASE_URL`: Supabase project URL.
 - `VITE_SUPABASE_ANON_KEY`: Supabase publishable/anon key. This key is designed for browser use; enable Row Level Security and appropriate policies for user-owned data.
 
-Without these values, local favorites and recent history continue to work in browser storage, but account sign-in and cloud sync are unavailable.
+Google sign-in also requires the Google provider to be enabled and configured in the Supabase dashboard.
 
 ## Music and lyrics
 

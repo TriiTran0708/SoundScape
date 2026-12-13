@@ -3,11 +3,11 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 const SUPA_URL =
   window.__SUPABASE_URL__ ||
   (import.meta?.env?.VITE_SUPABASE_URL) ||
-  "";
-const SUPA_KEY =
+  "https://gffvrxtynvdjqfwxwxvj.supabase.co";
+const SUPA_KEY = 
   window.__SUPABASE_ANON_KEY__ ||
   (import.meta?.env?.VITE_SUPABASE_ANON_KEY) ||
-  "";
+  "sb_publishable_EAq2tFpFtTDTIh3zxYDOaQ_4RsYJyGj";
 
 const sb = SUPA_URL && SUPA_KEY ? createClient(SUPA_URL, SUPA_KEY) : null;
 
