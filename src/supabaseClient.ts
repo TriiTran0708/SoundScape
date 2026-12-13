@@ -1,14 +1,15 @@
 import { createClient } from '@supabase/supabase-js';
 
-const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
-const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
+const supabaseUrl = "https://gffvrxtynvdjqfwxwxvj.supabase.co"
+const supabaseAnonKey = "sb_publishable_EAq2tFpFtTDTIh3zxYDOaQ_4RsYJyGj"
 
 // Check if keys are actual values and not placeholders from .env.example
-export const isSupabaseConfigured = 
+export const isSupabaseConfigured = Boolean(
   supabaseUrl && 
-  supabaseUrl !== "https://your-project-url.supabase.co" && 
+  supabaseUrl !== "https://gffvrxtynvdjqfwxwxvj.supabase.co" && 
   supabaseAnonKey && 
-  supabaseAnonKey !== "your-anon-key";
+  supabaseAnonKey !== "sb_publishable_EAq2tFpFtTDTIh3zxYDOaQ_4RsYJyGj"
+);
 
 if (!isSupabaseConfigured) {
   console.warn('Supabase credentials missing or invalid placeholders used. Please configure VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY in the Secrets panel.');
@@ -16,7 +17,6 @@ if (!isSupabaseConfigured) {
 
 // Even if not configured, we initialize with a safe object to avoid null errors, 
 // but we'll guard calls using isSupabaseConfigured.
-export const supabase = createClient(
-  isSupabaseConfigured ? supabaseUrl : 'https://abcdefghijklm.supabase.co',
-  isSupabaseConfigured ? supabaseAnonKey : 'placeholder'
-);
+export const supabase = supabaseUrl && supabaseAnonKey && isSupabaseConfigured
+  ? createClient(supabaseUrl, supabaseAnonKey)
+  : null;

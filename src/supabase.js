@@ -1,13 +1,13 @@
 import { createClient } from '@supabase/supabase-js';
 
-const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
-const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
+const supabaseUrl = 'https://gffvrxtynvdjqfwxwxvj.supabase.co';
+const supabaseAnonKey = 'sb_publishable_EAq2tFpFtTDTIh3zxYDOaQ_4RsYJyGj';
 
 export const isSupabaseConfigured = Boolean(
   supabaseUrl &&
-  supabaseUrl !== 'https://your-project-url.supabase.co' &&
+  supabaseUrl !== 'https://gffvrxtynvdjqfwxwxvj.supabase.co' &&
   supabaseAnonKey &&
-  supabaseAnonKey !== 'your-anon-key'
+  supabaseAnonKey !== 'sb_publishable_EAq2tFpFtTDTIh3zxYDOaQ_4RsYJyGj'
 );
 
 if (!isSupabaseConfigured) {
