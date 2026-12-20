@@ -52,6 +52,7 @@ function humanizeAuthError(err) {
   return err?.message || "Đã có lỗi xảy ra.";
 }
 
+// Đăng ký/đăng nhập email: signUp tạo tài khoản, signInWithPassword tạo phiên đăng nhập.
 form.addEventListener("submit", async (e) => {
   e.preventDefault();
   setError("");
@@ -81,6 +82,7 @@ form.addEventListener("submit", async (e) => {
   }
 });
 
+// Đăng nhập Google: signInWithOAuth chuyển sang Google; redirectTo quay lại trang chủ.
 export async function signInWithGoogle() {
   if (!sb) return { error: new Error("Supabase chưa cấu hình.") };
 

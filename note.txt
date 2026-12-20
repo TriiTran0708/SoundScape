@@ -1,0 +1,58 @@
+/*
+        GHI CHÚ VỀ CÁCH CÁC CHỨC NĂNG CỦA TRANG HOẠT ĐỘNG:
+
+        1. Đăng ký/đăng nhập:
+           Trang dùng Supabase Auth. Đăng ký gọi signUp({email, password});
+           đăng nhập gọi signInWithPassword(...). Phiên đăng nhập được theo dõi
+           bằng getSession() và onAuthStateChange().
+
+        2. Đăng nhập Google:
+           Nút Google gọi signInWithOAuth({provider: "google"}). Supabase chuyển
+           người dùng sang trang Google, sau đó OAuth redirect trở lại ứng dụng
+           và auth state listener cập nhật trạng thái người dùng.
+
+        3. Yêu thích:
+           Khi chưa đăng nhập, danh sách bài yêu thích lưu trong localStorage.
+           Khi đã đăng nhập, bài hát được upsert/delete trong bảng favorites của
+           Supabase theo user_id và track_id; lần tải trang sau sẽ đọc lại từ DB.
+
+        4. Playlist:
+           Playlist được lưu trong localStorage với id, tên và mảng bài hát.
+           Người dùng có thể tạo playlist, mở playlist, thêm/xóa bài bằng picker
+           hoặc nút trong playlist đang xem.
+
+        5. Chatbot:
+           Chatbot được nhúng qua Chatbase bằng script embed iframe. Chatbase xử lý
+           câu hỏi và phản hồi. Ở màn hình nhỏ, code tự tìm bubble/iframe của
+           Chatbase, thêm tay kéo, vị trí giới hạn trong viewport và nút thùng rác;
+           có thể kéo bubble đến thùng rác để ẩn, nút Settings/Undo có thể hiện lại.
+
+        6. Gợi ý bài hát:
+           Đây là heuristic cá nhân hóa, không phải AI model. Code lấy lịch sử nghe
+           và danh sách yêu thích, đếm nghệ sĩ xuất hiện nhiều nhất, tìm bài tương
+           tự qua iTunes, loại bài đã nghe và lưu tối đa 8 gợi ý trong Supabase.
+
+        7. Lyrics:
+           Khi phát bài hát, code tìm bài trên Genius API (nếu có token) hoặc cung
+           cấp link tìm kiếm Genius. Khi tìm được, trang nhúng Genius song embed
+           trong một iframe; full player cho phép mở và đọc lời.
+
+        8. Tìm kiếm bài hát:
+           Form tìm kiếm gửi từ khóa tới iTunes Search API, lọc các bài có preview
+           URL rồi chuyển dữ liệu thành card gồm id, tên, nghệ sĩ, ảnh và preview.
+
+        9. YouTube Short/link video:
+           Người dùng có thể dán URL YouTube hoặc id 11 ký tự. Hàm ytId() trích
+           video id, lấy metadata bằng YouTube oEmbed và lưu video do người dùng
+           thêm vào localStorage; trình phát nhúng dùng youtube-nocookie embed.
+
+        10. Thời tiết:
+            Nút vị trí gọi navigator.geolocation, lat/lon được reverse-geocode thành
+            tên thành phố, sau đó gửi tọa độ tới Open-Meteo để lấy nhiệt độ hiện tại,
+            nhiệt độ theo giờ và dự báo 7 ngày. Vị trí đã dùng được lưu localStorage.
+
+        Ý TƯỞNG TÍCH HỢP BÀI NHẠC, VIDEO VÀ THỜI TIẾT:
+        Ba mục không thuộc cùng một dịch vụ backend, mà tạo thành một trang
+        "SoundScape" toàn diện: nghe nhạc là chức năng chính, YouTube làm nơi xem
+        video ngắn liên quan và thời tiết làm thêm tiện ích theo ngữ cảnh/lối sống.
+      */

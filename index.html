@@ -690,6 +690,8 @@ header{padding:10px 0 8px}.search{height:48px;padding:0 16px}.icon-btn,.avatar{w
       );
 
       /* ── ALL-IN-ONE PLATFORM NAVIGATION ── */
+      // Ý tưởng tích hợp: YouTube là nội dung video ngắn, thời tiết là tiện ích phụ;
+      // luồng chính của trang vẫn là nghe nhạc và khám phá bài hát.
       const platformViews = new Set(["music", "discover", "shorts", "weather", "profile", "settings"]);
       const mainElements = () => document.querySelector("main");
 
@@ -724,6 +726,7 @@ header{padding:10px 0 8px}.search{height:48px;padding:0 16px}.icon-btn,.avatar{w
       const allShorts = () => [...userShorts, ...seedShorts];
       let shortAt = -1;
       const saveShorts = () => { try { localStorage.setItem(SHORTS_KEY, JSON.stringify(userShorts)); } catch {} };
+      // YouTube: chuẩn hóa URL thành video id 11 ký tự bằng các định dạng YouTube phổ biến.
       const ytId = (text) => {
         const s = text.trim();
         if (/^[\w-]{11}$/.test(s)) return s;
@@ -748,6 +751,7 @@ header{padding:10px 0 8px}.search{height:48px;padding:0 16px}.icon-btn,.avatar{w
       }
 
       function openShort(index) {
+        // YouTube: mở video bằng iframe youtube-nocookie.embed và tạm dừng nhạc trang.
         const item = allShorts()[Number(index)];
         if (!item) return;
         shortAt = Number(index);
@@ -778,6 +782,7 @@ header{padding:10px 0 8px}.search{height:48px;padding:0 16px}.icon-btn,.avatar{w
       }
 
       async function loadWeather(loc = DEFAULT_LOC) {
+        // Thời tiết: Open-Meteo nhận lat/lon, trả nhiệt độ hiện tại, theo giờ và 7 ngày.
         const { lat, lon, label } = loc;
         $("#weatherLocation").textContent = label;
         $("#weatherTemp").textContent = "—°";
@@ -814,6 +819,7 @@ header{padding:10px 0 8px}.search{height:48px;padding:0 16px}.icon-btn,.avatar{w
       }
 
       function locateWeather() {
+        // Geolocation lấy lat/lon; BigDataCloud reverse-geocode để hiển thị tên khu vực.
         let saved = null;
         try { saved = JSON.parse(localStorage.getItem(WLOC_KEY)); } catch {}
         loadWeather(saved || DEFAULT_LOC);
@@ -862,6 +868,7 @@ header{padding:10px 0 8px}.search{height:48px;padding:0 16px}.icon-btn,.avatar{w
       applyAccent(localStorage.getItem("soundscape.accent") || "#ff8fb1");
 
       /* ── FAVORITES (local) */
+      // Yêu thích chưa đăng nhập: lưu toàn bộ object bài hát trong localStorage.
       const loadFavsLocal = () => {
         try {
           return JSON.parse(localStorage.getItem(FAV_KEY) || "[]");
@@ -875,6 +882,7 @@ header{padding:10px 0 8px}.search{height:48px;padding:0 16px}.icon-btn,.avatar{w
       const isFav = (id) => favs.some((f) => String(f.id) === String(id));
 
       /* ── FAVORITES (Supabase) ── */
+      // Yêu thích đã đăng nhập: Supabase lưu track_id và track JSON theo user_id.
       async function loadFavsFromDB(user) {
         if (!sb || !user) return;
         try {
@@ -940,6 +948,7 @@ header{padding:10px 0 8px}.search{height:48px;padding:0 16px}.icon-btn,.avatar{w
       }
 
       const toggleFav = (t) => {
+        // Bấm heart: thêm/xóa khỏi state và localStorage; đăng nhập thì upsert/delete trên Supabase.
         const already = isFav(t.id);
         favs = already
           ? favs.filter((f) => String(f.id) !== String(t.id))
@@ -963,6 +972,7 @@ header{padding:10px 0 8px}.search{height:48px;padding:0 16px}.icon-btn,.avatar{w
       };
 
       /* ── AUTH STATE ── */
+      // Đăng nhập: getSession lấy phiên hiện tại; onAuthStateChange cập nhật UI khi phiên đổi.
       function updateUserUI(user) {
         state.user = user;
         const init = $("#avatarInit");
@@ -1001,6 +1011,7 @@ header{padding:10px 0 8px}.search{height:48px;padding:0 16px}.icon-btn,.avatar{w
       }
 
       /* ── iTUNES ── */
+      // Tìm kiếm: iTunes Search API nhận từ khóa, chỉ giữ bài có previewUrl để phát.
       async function fetchTracks(q) {
         const r = await fetch(
           `https://itunes.apple.com/search?term=${encodeURIComponent(q)}&media=music&limit=40`,
@@ -1188,6 +1199,7 @@ function playTrack(t) {
         localStorage.setItem("soundscape.playlists", JSON.stringify(state.playlists));
       }
 
+      // Playlist: tạo object {id, name, tracks, createdAt} và lưu trong localStorage.
       function createPlaylist(name = window.prompt("Name your playlist")) {
         const title = name?.trim();
         if (!title) return null;
@@ -1271,6 +1283,7 @@ function playTrack(t) {
       const normName = (s) => String(s || "").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "");
 
       async function findGenius(track) {
+        // Lyrics: chuẩn hóa tên bài, tìm bài phù hợp trên Genius và ghép tên nghệ sĩ.
         const q = `${cleanTitle(track.title)} ${track.artist}`;
         if (geniusCache.has(q)) return geniusCache.get(q);
         let hit = null;
@@ -1287,6 +1300,7 @@ function playTrack(t) {
       }
 
       async function loadLyrics(track) {
+        // Không có ký tự lời đồng bộ trong code hiện tại: tìm Genius rồi nhúng embed.
         const host = $("#lyricLines"), status = $("#lyricsStatus"), mine = ++lyricToken;
         if (!track) { host.innerHTML = '<p class="lyrics-empty">Pick a track to see its lyrics.</p>'; status.textContent = ""; return; }
         status.textContent = "Looking on Genius…";
@@ -1358,6 +1372,8 @@ function playTrack(t) {
       }
 
       async function getAIRecommendations(forceRefresh = false) {
+        // Gợi ý: đếm nghệ sĩ trong lịch sử/yêu thích, tìm nhạc tương tự bằng iTunes,
+        // loại bài đã nghe và cache tối đa 8 kết quả trong Supabase.
         if (state.isGeneratingAI) return;
         if (!sb || !state.user) {
           $("#aiSection").style.display = "none";
@@ -1759,6 +1775,7 @@ function playTrack(t) {
       });
 
       $("#googleButton").addEventListener("click", async () => {
+        // Google: signInWithOAuth chuyển sang Google; Supabase xử lý redirect và auth state.
         const button = $("#googleButton");
         const errEl = $("#modalError");
         if (!sb) {
@@ -1779,6 +1796,7 @@ function playTrack(t) {
       });
 
       $("#modalSubmit").addEventListener("click", async () => {
+        // Email/password: signUp tạo tài khoản, signInWithPassword xác thực phiên đăng nhập.
         const email = $("#modalEmail").value.trim();
         const pass = $("#modalPass").value;
         const errEl = $("#modalError");
@@ -1900,6 +1918,7 @@ function playTrack(t) {
       load();
     </script>
     <script>
+      // Chatbot: nạp Chatbase embed; Chatbase tự xử lý câu hỏi và tạo iframe phản hồi.
 (function(){if(!window.chatbase||window.chatbase("getState")!=="initialized"){window.chatbase=(...arguments)=>{if(!window.chatbase.q){window.chatbase.q=[]}window.chatbase.q.push(arguments)};window.chatbase=new Proxy(window.chatbase,{get(target,prop){if(prop==="q"){return target.q}return(...args)=>target(prop,...args)}})}const onLoad=function(){const script=document.createElement("script");script.src="https://www.chatbase.co/embed.min.js";script.id="B5CIHzTD5KIdeJO3zmFCF";script.domain="www.chatbase.co";document.body.appendChild(script)};if(document.readyState==="complete"){onLoad()}else{window.addEventListener("load",onLoad)}})();
 </script>
     <script>
@@ -1922,6 +1941,8 @@ function playTrack(t) {
       })();
     </script>
     <script>
+      // Di chuyển chatbot: mobile chỉ cho phép kéo bubble, đổi vị trí bằng tọa độ,
+      // giữ trong màn hình; thả vào thùng rác ở đáy màn hình thì ẩn chatbot.
       (() => {
         const responsive = window.matchMedia("(max-width: 900px)");
         const createHandle = (className, label, title) => {
