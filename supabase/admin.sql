@@ -56,20 +56,48 @@ create policy "songs_admin_insert" on public.songs for insert to authenticated w
 create policy "songs_admin_update" on public.songs for update to authenticated using (public.is_soundscape_admin()) with check (public.is_soundscape_admin());
 create policy "songs_admin_delete" on public.songs for delete to authenticated using (public.is_soundscape_admin());
 
--- 3) Admin xem / sửa / xóa favorites của mọi user (chỉ thêm policy mới).
+-- 3) Đảm bảo bảng favorites tồn tại (khớp cấu trúc index.html đang dùng) rồi thêm policy admin.
+create table if not exists public.favorites (
+  id         uuid primary key default gen_random_uuid(),
+  user_id    uuid not null references auth.users(id) on delete cascade,
+  track_id   text not null,
+  track      jsonb not null,
+  created_at timestamptz not null default now(),
+  unique (user_id, track_id)
+);
+
+alter table public.favorites enable row level security;
+
+drop policy if exists "favorites_own_all"      on public.favorites;
 drop policy if exists "favorites_admin_select" on public.favorites;
 drop policy if exists "favorites_admin_update" on public.favorites;
 drop policy if exists "favorites_admin_delete" on public.favorites;
 
+create policy "favorites_own_all"      on public.favorites for all    to authenticated using (auth.uid()::text = user_id::text) with check (auth.uid()::text = user_id::text);
 create policy "favorites_admin_select" on public.favorites for select to authenticated using (public.is_soundscape_admin());
 create policy "favorites_admin_update" on public.favorites for update to authenticated using (public.is_soundscape_admin()) with check (public.is_soundscape_admin());
 create policy "favorites_admin_delete" on public.favorites for delete to authenticated using (public.is_soundscape_admin());
 
--- 4) Admin xem / sửa / xóa listening_history của mọi user (chỉ thêm policy mới).
+-- 4) Đảm bảo bảng listening_history tồn tại rồi thêm policy admin.
+create table if not exists public.listening_history (
+  id         uuid primary key default gen_random_uuid(),
+  user_id    uuid not null references auth.users(id) on delete cascade,
+  track_id   text not null,
+  track_data jsonb not null,
+  created_at timestamptz not null default now()
+);
+
+alter table public.listening_history enable row level security;
+
+drop policy if exists "history_own_all"      on public.listening_history;
 drop policy if exists "history_admin_select" on public.listening_history;
 drop policy if exists "history_admin_update" on public.listening_history;
 drop policy if exists "history_admin_delete" on public.listening_history;
 
+create policy "history_own_all"      on public.listening_history for all    to authenticated using (auth.uid()::text = user_id::text) with check (auth.uid()::text = user_id::text);
 create policy "history_admin_select" on public.listening_history for select to authenticated using (public.is_soundscape_admin());
 create policy "history_admin_update" on public.listening_history for update to authenticated using (public.is_soundscape_admin()) with check (public.is_soundscape_admin());
 create policy "history_admin_delete" on public.listening_history for delete to authenticated using (public.is_soundscape_admin());
+
+-- 5) Làm mới schema cache của Supabase API để RPC và bảng mới nhận ngay.
+notify pgrst, 'reload schema';
